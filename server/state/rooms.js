@@ -1,2 +1,2 @@
-const rooms={}
-export default rooms
+const rooms = {};
+export default rooms;

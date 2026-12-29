@@ -1,4 +1,4 @@
-import React from "react";
+
 import { useRef, useEffect } from "react";
 import manRunning from "../assets/images/man-running.png";
 import zombie from "../assets/images/police.png";
@@ -22,7 +22,6 @@ function Others({ angle, flip, left, top, img, name }) {
         textAlign: "center",
       }}
     >
-   
       <div
         style={{
           position: "absolute",
@@ -55,7 +54,6 @@ function Others({ angle, flip, left, top, img, name }) {
         {name}
       </div>
 
-  
       <img
         src={imgOfMe.current}
         style={{

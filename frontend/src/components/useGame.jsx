@@ -1,6 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import { socket } from "../socket/socket";
-
+import { get_user_id } from "../utils/userStorage";
 export function useGame(edgeOfContainer, roomid, enterMatch) {
   const currentPosition = useRef({ x: null, y: null });
   const [angle, setAngle] = useState(0);
@@ -8,9 +8,10 @@ export function useGame(edgeOfContainer, roomid, enterMatch) {
   const [becameZombie, setBecameZombie] = useState(false);
   const [currentPositionOfOthers, setcurrentPositionOfOthers] = useState({});
   const [winner, setWinner] = useState("");
-  const [roomID, setRoomID] = useState("");
   const [loading, setLoading] = useState(null);
-  const inte = useRef(null);
+  const [timer, setTimer] = useState(false);
+  const [timeLeft, setTimeLeft] = useState(20);
+  const player_id = useRef("");
 
   useEffect(() => {
     socket.on("all_initialized", (input) => {
@@ -36,6 +37,8 @@ export function useGame(edgeOfContainer, roomid, enterMatch) {
       let topedge = edges.top;
       let bottomedge = edges.bottom;
 
+      player_id.current = get_user_id();
+
       socket.emit("send_dim", [
         boxes,
         leftedge,
@@ -43,24 +46,20 @@ export function useGame(edgeOfContainer, roomid, enterMatch) {
         topedge,
         bottomedge,
         roomid,
+        player_id.current,
       ]);
     }
   }, [enterMatch]);
 
-  let last = performance.now();
   useEffect(() => {
     socket.on("receive_player_state", (playerState) => {
-      console.log(playerState[socket.id]["posx"]);
       currentPosition.current = {
-        x: playerState[socket.id]["posx"],
-        y: playerState[socket.id]["posy"],
+        x: playerState[player_id.current]["posx"],
+        y: playerState[player_id.current]["posy"],
       };
-      setAngle(playerState[socket.id]["angle"]);
-      setBecameZombie(playerState[socket.id]["becomeZombie"]);
+      setAngle(playerState[player_id.current]["angle"]);
+      setBecameZombie(playerState[player_id.current]["becomeZombie"]);
       setcurrentPositionOfOthers(playerState);
-      const now = performance.now();
-
-      last = now;
     });
     return () => {
       socket.off("receive_player_state");
@@ -68,9 +67,29 @@ export function useGame(edgeOfContainer, roomid, enterMatch) {
   }, []);
 
   useEffect(() => {
+    socket.on("game_restored", (input) => {
+      setcurrentPositionOfOthers(input[0]);
+      setAngle(input[1]);
+      currentPosition.current = {
+        x: input[2],
+        y: input[3],
+      };
+      setBecameZombie(input[4]);
+      setLoading(input[5]);
+      setTimeLeft(input[6]);
+      if (input[6]) {
+        setTimer(true);
+      }
+      return () => {
+        socket.off("game_restored");
+      };
+    });
+  }, []);
+
+  useEffect(() => {
     socket.on("survived", (input) => {
-      if (input[0]) {
-        setWinner(input[1]);
+      if (input) {
+        setWinner(input);
       } else {
         setWinner("No one survived");
       }
@@ -95,13 +114,22 @@ export function useGame(edgeOfContainer, roomid, enterMatch) {
 
     document.addEventListener("keydown", movement);
     if (roomid && enterMatch) {
-      socket.emit("send_arrow", [currClickedKey, roomid]);
+      socket.emit("send_arrow", [currClickedKey, roomid, player_id.current]);
 
       return () => {
         document.removeEventListener("keydown", movement);
       };
     }
   }, [enterMatch, currClickedKey]);
+
+  useEffect(() => {
+    socket.on("timer", (input) => {
+      setTimer(input);
+    });
+    return () => {
+      socket.off("timer");
+    };
+  }, []);
 
   return {
     currentPositionOfOthers,
@@ -110,5 +138,7 @@ export function useGame(edgeOfContainer, roomid, enterMatch) {
     becameZombie,
     winner,
     loading,
+    timer,
+    timeLeft,
   };
 }

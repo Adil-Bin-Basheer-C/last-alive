@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import "./Room.css";
 
@@ -9,7 +8,7 @@ function Room({
   players,
   setEnteredRoomID,
   setLeaveRoom,
-  roomState
+  roomState,
 }) {
   const [enteringID, setEnteringID] = useState("");
   const [name, setName] = useState("");
@@ -27,10 +26,8 @@ function Room({
 
   return (
     <div className="game-page">
-
       {!roomID && (
         <div className="room-menu">
-
           <div className="menu-header">
             <h1>SURVIVAL</h1>
             <p>Multiplayer Game</p>
@@ -43,31 +40,22 @@ function Room({
               type="text"
               placeholder="Enter your name"
               value={name}
-              onChange={(e) =>
-                setName(e.target.value.toUpperCase())
-              }
+              onChange={(e) => setName(e.target.value.toUpperCase())}
             />
           </div>
 
           <div className="room-options">
-
             <div className="room-option">
               <h2>Create a Room</h2>
 
-              <button onClick={createRoomClicked}>
-                CREATE ROOM
-              </button>
+              <button onClick={createRoomClicked}>CREATE ROOM</button>
 
               {roomState === "using" && (
-                <p className="error">
-                  Room already in use
-                </p>
+                <p className="error">Room already in use</p>
               )}
             </div>
 
-            <div className="or">
-              OR
-            </div>
+            <div className="or">OR</div>
 
             <div className="room-option">
               <h2>Join a Room</h2>
@@ -76,34 +64,23 @@ function Room({
                 type="text"
                 placeholder="Enter Room ID"
                 value={enteringID}
-                onChange={(e) =>
-                  setEnteringID(e.target.value.toUpperCase())
-                }
+                onChange={(e) => setEnteringID(e.target.value.toUpperCase())}
               />
 
-              <button
-                onClick={() =>
-                  setEnteredRoomID([enteringID, name])
-                }
-              >
+              <button onClick={() => setEnteredRoomID([enteringID, name])}>
                 JOIN ROOM
               </button>
 
               {roomState === "invalidID" && (
-                <p className="error">
-                  Room not found
-                </p>
+                <p className="error">Room not found</p>
               )}
             </div>
-
           </div>
-
         </div>
       )}
 
       {roomID && (
         <div className="room-menu">
-
           <div className="room-heading">
             <p>ROOM</p>
             <h1>{roomID}</h1>
@@ -118,38 +95,22 @@ function Room({
             className="players"
             style={{
               maxHeight: "300px",
-              overflowY: "auto"
+              overflowY: "auto",
             }}
           >
-
             {Object.values(players).map(([player, ready], i) => (
               <div key={i} className="player">
+                <span>{player}</span>
 
-                <span>
-                  {player}
-                </span>
-
-                <span
-                  className={
-                    ready
-                      ? "ready"
-                      : "not-ready"
-                  }
-                >
+                <span className={ready ? "ready" : "not-ready"}>
                   {ready ? "READY" : "NOT READY"}
                 </span>
-
               </div>
             ))}
-
           </div>
 
           <div className="room-buttons">
-
-            <button
-              className="start-button"
-              onClick={() => setReady(true)}
-            >
+            <button className="start-button" onClick={() => setReady(true)}>
               START GAME
             </button>
 
@@ -162,15 +123,11 @@ function Room({
             >
               LEAVE ROOM
             </button>
-
           </div>
-
         </div>
       )}
-
     </div>
   );
 }
 
 export default Room;
-

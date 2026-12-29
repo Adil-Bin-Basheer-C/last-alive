@@ -1,39 +1,30 @@
 import { useMemo } from "react";
 
+function GameMap({ noOfColumns, noOfRows, widthOfBox, heightOfBox }) {
+  const boxstyle = useMemo(
+    () => ({
+      width: widthOfBox + "px",
+      height: heightOfBox + "px",
 
-function GameMap({noOfColumns,noOfRows,widthOfBox,heightOfBox}) {
+      display: "flex",
+      justifyContent: "center",
+      alignItems: "center",
 
-  const boxstyle = useMemo(() => ({
-    width: widthOfBox + "px",
-    height: heightOfBox + "px",
+      background: "#17221b",
 
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
+      border: "1px solid #304739",
 
-    background: "#17221b",
-
-    border: "1px solid #304739",
-
-    userSelect: "none"
-
-  }), []);
+      userSelect: "none",
+    }),
+    [],
+  );
 
   const boxes = useMemo(() => {
-
     return Array.from({
-      length: noOfColumns * noOfRows
+      length: noOfColumns * noOfRows,
     }).map((_, index) => (
-
-      <div
-        key={index}
-        style={boxstyle}
-        className="boxes"
-      >
-      </div>
-
+      <div key={index} style={boxstyle} className="boxes"></div>
     ));
-
   }, []);
 
   return boxes;

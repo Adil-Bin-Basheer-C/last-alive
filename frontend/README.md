@@ -17,11 +17,13 @@ A real-time multiplayer survival game built using React, Node.js, and Socket.IO.
 ## Tech Stack
 
 ### Frontend
+
 - React
 - Vite
 - Socket.IO Client
 
 ### Backend
+
 - Node.js
 - Express
 - Socket.IO
@@ -38,3 +40,4 @@ Node.js Server
 Game State
       ↓
 Movement / Collision / Game Logic
+```

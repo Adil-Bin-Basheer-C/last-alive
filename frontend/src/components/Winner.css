@@ -17,7 +17,6 @@
   z-index: 15;
 }
 
-
 .result-card {
   width: 380px;
 
@@ -31,10 +30,8 @@
 
   text-align: center;
 
-  box-shadow:
-    0 20px 60px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
 }
-
 
 .title {
   margin: 0 0 24px;
@@ -47,8 +44,6 @@
 
   color: #d9f99d;
 }
-
-
 
 .winner-text {
   padding: 18px 12px;
@@ -65,9 +60,6 @@
 
   color: #f1f5f2;
 }
-
-
-
 
 .home-btn {
   width: 100%;
@@ -96,8 +88,7 @@
 .home-btn:hover {
   background: #a3e635;
 
-  box-shadow:
-    0 5px 18px rgba(132, 204, 22, 0.2);
+  box-shadow: 0 5px 18px rgba(132, 204, 22, 0.2);
 }
 
 .home-btn:active {

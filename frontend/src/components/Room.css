@@ -10,20 +10,16 @@
   justify-content: center;
   align-items: center;
 
-  background:
-    radial-gradient(
-      circle at 50% 45%,
-      #163d2d 0%,
-      #0d281e 45%,
-      #07150f 100%
-    );
+  background: radial-gradient(
+    circle at 50% 45%,
+    #163d2d 0%,
+    #0d281e 45%,
+    #07150f 100%
+  );
 
   font-family: Arial, sans-serif;
   color: #f1f5f2;
 }
-
-
-
 
 .room-menu {
   width: 680px;
@@ -36,13 +32,10 @@
 
   border-radius: 12px;
 
-  box-shadow:
-    0 20px 60px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
 
   position: relative;
 }
-
-
 
 .room-menu::before {
   content: "";
@@ -66,8 +59,6 @@
 
   border-radius: 12px 12px 0 0;
 }
-
-
 
 .menu-header {
   text-align: center;
@@ -96,7 +87,6 @@
 
   color: #718078;
 }
-
 
 .name-box {
   margin-bottom: 28px;
@@ -135,15 +125,12 @@
 .name-box input:focus {
   border-color: #84cc16;
 
-  box-shadow:
-    0 0 0 2px rgba(132, 204, 22, 0.08);
+  box-shadow: 0 0 0 2px rgba(132, 204, 22, 0.08);
 }
 
 .name-box input::placeholder {
   color: #65736b;
 }
-
-
 
 .room-options {
   display: flex;
@@ -185,8 +172,6 @@
   color: #f1f5f2;
 }
 
-
-
 .room-option input {
   width: 100%;
 
@@ -217,8 +202,6 @@
   color: #65736b;
 }
 
-
-
 .room-option button {
   width: 100%;
 
@@ -246,16 +229,12 @@
 .room-option button:hover {
   background: #a3e635;
 
-  box-shadow:
-    0 4px 15px rgba(132, 204, 22, 0.2);
+  box-shadow: 0 4px 15px rgba(132, 204, 22, 0.2);
 }
 
 .room-option button:active {
   transform: scale(0.98);
 }
-
-
-
 
 .or {
   display: flex;
@@ -269,8 +248,6 @@
   font-weight: bold;
 }
 
-
-
 .error {
   margin: 9px 0 0;
 
@@ -278,8 +255,6 @@
 
   font-size: 11px;
 }
-
-
 
 .room-heading {
   text-align: center;
@@ -306,7 +281,6 @@
 
   color: #d9f99d;
 }
-
 
 .players-heading {
   display: flex;
@@ -335,9 +309,6 @@
 
   font-weight: bold;
 }
-
-
-
 
 .players {
   margin-bottom: 22px;
@@ -381,9 +352,6 @@
   letter-spacing: 1px;
 }
 
-
-
-
 .room-buttons {
   display: flex;
 
@@ -406,9 +374,6 @@
   transition: 0.15s;
 }
 
-
-
-
 .start-button {
   background: #84cc16;
 
@@ -420,12 +385,8 @@
 .start-button:hover {
   background: #a3e635;
 
-  box-shadow:
-    0 4px 15px rgba(132, 204, 22, 0.2);
+  box-shadow: 0 4px 15px rgba(132, 204, 22, 0.2);
 }
-
-
-
 
 .leave-button {
   background: #17221b;
@@ -442,9 +403,6 @@
 
   color: white;
 }
-
-
-
 
 @media (max-width: 750px) {
   .room-menu {
